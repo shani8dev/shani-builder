@@ -149,6 +149,11 @@ jobs:
       - name: Release gate — ${{ matrix.profile }} ${{ matrix.artifact }}
         if: steps.new.outputs.run == 'true'
         working-directory: shani-install-media
+        # The hosted runner's KVM has segfaulted QEMU in iso:first-login twice
+        # (runs 46286091161 and 46288542295). TCG boots the same image and is
+        # slower, which the gate already budgets for.
+        env:
+          SHANIOS_TEST_ISOVM_TCG: "1"
         run: sudo bash run_in_container.sh build.sh test gate -p "${{ matrix.profile }}" --for="${{ matrix.artifact }}"
 
       - name: Upload gate results

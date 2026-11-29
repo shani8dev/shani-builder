@@ -154,7 +154,7 @@ jobs:
         # slower, which the gate already budgets for.
         env:
           SHANIOS_TEST_ISOVM_TCG: "1"
-        run: sudo bash run_in_container.sh build.sh test gate -p "${{ matrix.profile }}" --for="${{ matrix.artifact }}"
+        run: sudo SHANIOS_TEST_ISOVM_TCG="$SHANIOS_TEST_ISOVM_TCG" bash run_in_container.sh build.sh test gate -p "${{ matrix.profile }}" --for="${{ matrix.artifact }}"
 
       - name: Upload gate results
         if: always() && steps.new.outputs.run == 'true'

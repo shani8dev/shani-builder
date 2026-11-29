@@ -34,7 +34,8 @@ on:
     - cron: '30 20 * * 6'
 
 concurrency:
-  group: promote-stable
+  # Promotion writes one profile's stable pointer; other profiles can run.
+  group: promote-stable-${{ github.event_name == 'schedule' && 'schedule' || (inputs.profile || 'all') }}
   cancel-in-progress: false
 
 jobs:

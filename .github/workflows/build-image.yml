@@ -36,7 +36,9 @@ on:
     - cron: '30 20 * * 5'
 
 concurrency:
-  group: image-build
+  # One profile at a time is enough to protect the repo writes; different
+  # profiles publish to different dated paths, so let them build in parallel.
+  group: image-build-${{ github.event_name == 'schedule' && 'schedule' || (inputs.profile || 'all') }}
   cancel-in-progress: false
 
 jobs:

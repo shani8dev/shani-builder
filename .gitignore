@@ -11,3 +11,5 @@ Thumbs.db
 # nested repo snapshots (kept as separate repos, not tracked here)
 shani-pkgbuilds/
 shani-repo/
+.codegraph/
+graphify-out/

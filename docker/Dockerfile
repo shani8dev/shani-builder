@@ -26,6 +26,9 @@ RUN pacman-key --init && \
         zsync zsync2 rsync rclone openssh \
         flatpak systemd dbus squashfuse snapd \
         qemu-base edk2-ovmf swtpm \
+        qemu-hw-display-virtio-gpu qemu-hw-display-virtio-vga \
+        qemu-hw-display-virtio-gpu-gl qemu-hw-display-virtio-vga-gl \
+        qemu-ui-gtk qemu-ui-opengl xorg-server-xvfb mesa \
         mktorrent && \
     pacman -Scc --noconfirm
 
@@ -46,6 +49,12 @@ RUN pacman-key --init && \
 #   * so a firmware-boot capability looked present (the commands exist, the docs
 #     describe them, `iso-install` is even documented with real transcripts) while
 #     being unreachable, and the only evidence was a missing binary.
+#
+# The virtio / VirGL display packages (`iso-install --boot-gpu virtio|virgl`) are
+# baked in for the same reason, and one more: installed at test time, they came
+# from this image's package database, as old as the image. Once the mirrors moved
+# on, the files it named were gone (404) and the 2026-12-04 niri ISO gate failed
+# before booting. Here they match qemu-base, and the gate downloads nothing.
 #
 # `qemu-base` depends on `qemu-img`, which the harness also needs: `vmspawn` boots
 # a qcow2 overlay backed by the image and (with `--commit`) writes the guest's
